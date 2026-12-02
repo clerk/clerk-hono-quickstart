@@ -1,7 +1,6 @@
 import { clerkMiddleware, getAuth } from '@clerk/hono'
 import { verifyWebhook } from '@clerk/hono/webhooks'
 import { Hono } from 'hono'
-import { env } from 'hono/adapter'
 
 type Bindings = {
   CLERK_PUBLISHABLE_KEY: string
@@ -29,7 +28,7 @@ app.get('/user', async (c) => {
 })
 
 app.post('/webhooks/clerk', async (c) => {
-  const signingSecret = env<Bindings>(c).CLERK_WEBHOOK_SIGNING_SECRET
+  const signingSecret = c.env.CLERK_WEBHOOK_SIGNING_SECRET
   if (!signingSecret) return c.json({ error: 'Webhook signing secret is not configured' }, 500)
 
   try {

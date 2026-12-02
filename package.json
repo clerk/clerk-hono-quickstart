@@ -3,20 +3,15 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "dev:node": "node --env-file=.dev.vars --import tsx src/node.ts",
-    "dev:bun": "bun --env-file=.dev.vars run src/index.ts",
     "deploy": "wrangler deploy --minify",
     "typecheck": "tsc --noEmit",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
     "@clerk/hono": "^0.1.110",
-    "@hono/node-server": "^2.1.11",
     "hono": "^4.13.16"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "wrangler": "^4.110.0"
   },
