@@ -28,9 +28,12 @@ app.get('/user', async (c) => {
 })
 
 app.post('/webhooks/clerk', async (c) => {
+  const signingSecret = c.env.CLERK_WEBHOOK_SIGNING_SECRET
+  if (!signingSecret) return c.json({ error: 'Webhook signing secret is not configured' }, 500)
+
   try {
     const event = await verifyWebhook(c, {
-      signingSecret: c.env.CLERK_WEBHOOK_SIGNING_SECRET,
+      signingSecret,
     })
     return c.json({ received: event.type })
   } catch {
