@@ -1,0 +1,4 @@
+CLERK_PUBLISHABLE_KEY="pk_test_REPLACE_ME"
+CLERK_SECRET_KEY="sk_test_REPLACE_ME"
+# Add this only if you configure the optional webhook endpoint.
+# CLERK_WEBHOOK_SIGNING_SECRET="whsec_REPLACE_ME"
