@@ -4,7 +4,7 @@ A small Hono API using the published [`@clerk/hono`](https://www.npmjs.com/packa
 
 ## Prerequisites
 
-- Node.js 22.12 or later (this version of Wrangler requires it) and npm
+- Node.js 22.12 or later (this version of Wrangler requires it) and pnpm
 - A [Cloudflare account](https://dash.cloudflare.com/sign-up)
 - A [Clerk application](https://dashboard.clerk.com/) with its Publishable Key and Secret Key
 
@@ -13,15 +13,15 @@ A small Hono API using the published [`@clerk/hono`](https://www.npmjs.com/packa
 ```sh
 git clone https://github.com/clerk/clerk-hono-quickstart.git
 cd clerk-hono-quickstart
-npm install
+pnpm install
 cp .dev.vars.example .dev.vars
 ```
 
 Replace the two placeholder values in `.dev.vars` with the keys from the **API keys** page of your Clerk application. Keep `.dev.vars` private; Git ignores it.
 
 ```sh
-npm run typecheck
-npm run dev
+pnpm run typecheck
+pnpm run dev
 ```
 
 Open `http://localhost:8787/`. It returns `{"ok":true}`. Without a session token, `http://localhost:8787/protected` and `http://localhost:8787/user` return `401`.
@@ -40,9 +40,9 @@ Both routes return `200` with a user ID. `/user` also calls `c.get('clerk').user
 Deploy the Worker, then add its two required secrets. `.dev.vars` is **local only**, and Wrangler doesn't deploy it. The first deployment can't serve requests until you add both secrets.
 
 ```sh
-npm run deploy
-npx wrangler secret put CLERK_SECRET_KEY
-npx wrangler secret put CLERK_PUBLISHABLE_KEY
+pnpm run deploy
+pnpm exec wrangler secret put CLERK_SECRET_KEY
+pnpm exec wrangler secret put CLERK_PUBLISHABLE_KEY
 ```
 
 Wrangler prompts for each value and deploys the updated Worker version. After you set both secrets, open the `workers.dev` URL that Wrangler prints. The same public and protected routes are available there. Use a session token from the Clerk application whose keys you configured to test the signed-in routes.
@@ -50,7 +50,7 @@ Wrangler prompts for each value and deploys the updated Worker version. After yo
 ## Optional: verify Clerk webhooks
 
 1. In the Clerk Dashboard, create a webhook endpoint at `https://<your-worker-url>/webhooks/clerk` and copy its signing secret.
-2. Add `CLERK_WEBHOOK_SIGNING_SECRET="whsec_..."` to `.dev.vars` for local development, then restart `npm run dev` so Wrangler loads it. For the deployed Worker, run `npx wrangler secret put CLERK_WEBHOOK_SIGNING_SECRET` and enter the same secret.
+2. Add `CLERK_WEBHOOK_SIGNING_SECRET="whsec_..."` to `.dev.vars` for local development, then restart `pnpm run dev` so Wrangler loads it. For the deployed Worker, run `pnpm exec wrangler secret put CLERK_WEBHOOK_SIGNING_SECRET` and enter the same secret.
 3. Select **Send Example** in the webhook dashboard. A valid delivery returns `200` and `{"received":"<event-type>"}`. With the signing secret configured, an unsigned request returns `400`. A missing signing secret returns `500` so the configuration error is visible.
 
 ## How it works
