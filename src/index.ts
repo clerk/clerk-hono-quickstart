@@ -36,7 +36,8 @@ app.post('/webhooks/clerk', async (c) => {
       signingSecret,
     })
     return c.json({ received: event.type })
-  } catch {
+  } catch (err) {
+    console.error(err)
     return c.json({ error: 'Invalid webhook' }, 400)
   }
 })
