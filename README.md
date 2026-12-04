@@ -85,7 +85,7 @@ Wrangler prompts for each value and deploys the updated Worker version. After yo
 
 1. In the Clerk Dashboard, create a webhook endpoint at `https://<your-worker-url>/webhooks/clerk` and copy its signing secret.
 2. Add `CLERK_WEBHOOK_SIGNING_SECRET="whsec_..."` to `.dev.vars` for local development, then restart `pnpm run dev` so Wrangler loads it. For the deployed Worker, run `pnpm exec wrangler secret put CLERK_WEBHOOK_SIGNING_SECRET` and enter the same secret.
-3. In the Clerk Dashboard, select **Send Example** for the deployed Worker's webhook endpoint. Clerk sends the request from its servers to the public Worker URL. To test `localhost:8787` instead, expose it through a public tunnel and use that tunnel URL for the webhook endpoint. A valid delivery returns `200` and `{"received":"<event-type>"}`. With the signing secret configured, an unsigned request returns `400`. A missing signing secret returns `500` so the configuration error is visible.
+3. In the Clerk Dashboard, select **Send Example** for the deployed Worker's webhook endpoint. Clerk sends the request from its servers to the public Worker URL. To test `localhost:8787` instead, expose it through a public tunnel and use that tunnel URL for the webhook endpoint. A valid delivery returns `200` and `{"received":"<event-type>"}`. An unsigned request returns `400`; check the Worker logs for the verification error.
 
 ## How it works
 

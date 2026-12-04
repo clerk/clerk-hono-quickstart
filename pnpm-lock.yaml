@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@clerk/hono':
-        specifier: ^0.1.110
-        version: 0.1.110(hono@4.13.23)
+        specifier: ^1.0.0
+        version: 1.0.0(hono@4.13.23)
       hono:
         specifier: ^4.13.16
         version: 4.13.23
@@ -27,18 +27,18 @@ importers:
 
 packages:
 
-  '@clerk/backend@3.34.0':
-    resolution: {integrity: sha512-uGDTKVJpLbPvknytssgZoId+i3jUvw70hqFSS8PfD8Lo5Sp19kk7bsfIi9gxnexjgCxhIh0ZCzJFjMNgoclXNw==}
+  '@clerk/backend@3.36.0':
+    resolution: {integrity: sha512-M0hdKNZflm2L6FtZ0aRyZIRypxVtnfuMQV44Y9/m8riyznpFrPCf02gNCOITthHzepChzFx4XuVOG5QHVLmFgw==}
     engines: {node: '>=20.9.0'}
 
-  '@clerk/hono@0.1.110':
-    resolution: {integrity: sha512-OkS/2P7grewaJ77cUtRBU97AlHLHyT6sCiLLSteUGv/xhz32L/Qivb8yQRsZw+afeCW1cdPg6kDh231EloVBBw==}
+  '@clerk/hono@1.0.0':
+    resolution: {integrity: sha512-zOW52tiCqxckXNzhF4f5JYjpIbg96Qz32RDUT7f7WCmWmHL2jbIyUASidXUQzJgjShwEzIQESOWIXxdwz/4lWg==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
-      hono: '>=4'
+      hono: ^4.0.0 || ^5.0.0
 
-  '@clerk/shared@4.50.0':
-    resolution: {integrity: sha512-SdGGO4/R9HVFN9AOXDdNgt9XzsS0yCpLtcxHSaxkbPC97ORK28UmJOq3R9cK2ScqLAs0Kw8MbFy78mc9vP7oMw==}
+  '@clerk/shared@4.53.0':
+    resolution: {integrity: sha512-fbpVahNF7PS3qx6j0YNnQMFrplhty1w0xjcRxI9OVJ4pwPyYT1DwXTYxtxKveHouYrtCC19eOc/zcJy52eCG3w==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
@@ -864,24 +864,24 @@ packages:
 
 snapshots:
 
-  '@clerk/backend@3.34.0':
+  '@clerk/backend@3.36.0':
     dependencies:
-      '@clerk/shared': 4.50.0
+      '@clerk/shared': 4.53.0
       standardwebhooks: 1.3.0
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@clerk/hono@0.1.110(hono@4.13.23)':
+  '@clerk/hono@1.0.0(hono@4.13.23)':
     dependencies:
-      '@clerk/backend': 3.34.0
-      '@clerk/shared': 4.50.0
+      '@clerk/backend': 3.36.0
+      '@clerk/shared': 4.53.0
       hono: 4.13.23
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@clerk/shared@4.50.0':
+  '@clerk/shared@4.53.0':
     dependencies:
       '@tanstack/query-core': 5.108.4
       dequal: 2.0.3
