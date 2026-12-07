@@ -1,1 +1,4 @@
+allowBuilds:
+  esbuild: false
+  workerd: false
 minimumReleaseAge: 2880
