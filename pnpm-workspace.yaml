@@ -2,3 +2,5 @@ allowBuilds:
   esbuild: false
   workerd: false
 minimumReleaseAge: 2880
+minimumReleaseAgeExclude:
+  - hono@5.0.0
