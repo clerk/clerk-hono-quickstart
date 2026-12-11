@@ -55,7 +55,7 @@ Replace the two placeholder values in `.env` with the keys from the [**API keys*
 
 ```sh
 pnpm run typecheck
-pnpm dev
+pnpm run dev
 ```
 
 This starts the Node.js server. Open `http://localhost:3000/`, which returns `{"ok":true}`. Without a session token, `/protected` and `/user` return `401`.
@@ -64,11 +64,11 @@ To use another runtime, stop the server and run one of these commands. All three
 
 | Runtime | Command | Local URL |
 | --- | --- | --- |
-| Node.js (default) | `pnpm dev` or `pnpm dev:node` | `http://localhost:3000` |
-| Cloudflare Workers | `pnpm dev:workers` | `http://localhost:8787` |
-| Bun | `pnpm dev:bun` | `http://localhost:3000` |
+| Node.js (default) | `pnpm run dev` or `pnpm run dev:node` | `http://localhost:3000` |
+| Cloudflare Workers | `pnpm run dev:workers` | `http://localhost:8787` |
+| Bun | `pnpm run dev:bun` | `http://localhost:3000` |
 
-Wrangler reads `.env` when there's no `.dev.vars` file. If you used an earlier version of this quickstart, remove your old `.dev.vars` so Workers uses the same keys as Node.js and Bun. Restart the server after changing `.env`.
+Wrangler reads `.env` when there's no `.dev.vars` file. Restart the server after changing `.env`.
 
 To test a signed-in request, get a fresh session token from a frontend signed in to the **same Clerk application**. Send it as a Bearer token to `/protected` and `/user`:
 
@@ -79,9 +79,9 @@ curl -i http://localhost:3000/user -H 'Authorization: Bearer <session-token>'
 
 If you started Workers, use port `8787` instead. Both routes return `200` with a user ID. `/user` also calls `c.get('clerk').users.getUser(userId)` to verify Backend API access. Session tokens expire quickly; get a new one if either request returns `401`. If you don't have a frontend for this Clerk application, follow [Clerk's backend-only testing flow](https://clerk.com/docs/guides/development/testing/overview) to create a test user, session, and session token.
 
-## Deploy
+## Deploy to Cloudflare Workers
 
-To deploy on Cloudflare Workers, add its two required secrets after the first deployment. `.env` is **local only**, and Wrangler doesn't deploy it. The first deployment can't serve requests until you add both secrets.
+Deploy the Worker, then add its two required secrets. `.env` is **local only**, and Wrangler doesn't deploy it. The first deployment can't serve requests until you add both secrets.
 
 ```sh
 pnpm run deploy
