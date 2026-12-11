@@ -58,7 +58,7 @@ pnpm run typecheck
 pnpm dev
 ```
 
-This starts the Node.js server at `http://localhost:3000/`. It returns `{"ok":true}`. Without a session token, `/protected` and `/user` return `401`.
+This starts the Node.js server. Open `http://localhost:3000/`, which returns `{"ok":true}`. Without a session token, `/protected` and `/user` return `401`.
 
 To use another runtime, stop the server and run one of these commands. All three use the same `src/index.ts` app and local `.env` file.
 
@@ -68,7 +68,7 @@ To use another runtime, stop the server and run one of these commands. All three
 | Cloudflare Workers | `pnpm dev:workers` | `http://localhost:8787` |
 | Bun | `pnpm dev:bun` | `http://localhost:3000` |
 
-Wrangler reads `.env` when there is no `.dev.vars` file. If you used an earlier version of this quickstart, remove your old `.dev.vars` so Workers uses the same keys as Node.js and Bun. Restart the server after changing `.env`.
+Wrangler reads `.env` when there's no `.dev.vars` file. If you used an earlier version of this quickstart, remove your old `.dev.vars` so Workers uses the same keys as Node.js and Bun. Restart the server after changing `.env`.
 
 To test a signed-in request, get a fresh session token from a frontend signed in to the **same Clerk application**. Send it as a Bearer token to `/protected` and `/user`:
 
@@ -77,7 +77,7 @@ curl -i http://localhost:3000/protected -H 'Authorization: Bearer <session-token
 curl -i http://localhost:3000/user -H 'Authorization: Bearer <session-token>'
 ```
 
-Use port `8787` instead if you started Workers. Both routes return `200` with a user ID. `/user` also calls `c.get('clerk').users.getUser(userId)` to verify Backend API access. Session tokens expire quickly; get a new one if either request returns `401`. If you don't have a frontend for this Clerk application, follow [Clerk's backend-only testing flow](https://clerk.com/docs/guides/development/testing/overview) to create a test user, session, and session token.
+If you started Workers, use port `8787` instead. Both routes return `200` with a user ID. `/user` also calls `c.get('clerk').users.getUser(userId)` to verify Backend API access. Session tokens expire quickly; get a new one if either request returns `401`. If you don't have a frontend for this Clerk application, follow [Clerk's backend-only testing flow](https://clerk.com/docs/guides/development/testing/overview) to create a test user, session, and session token.
 
 ## Deploy
 
@@ -95,7 +95,7 @@ Wrangler prompts for each value and deploys the updated Worker version. After yo
 
 1. In the Clerk Dashboard, create a webhook endpoint at `https://<your-public-url>/webhooks/clerk` and copy its signing secret. Your public URL can be a deployed Worker or a tunnel to your local server.
 2. Add `CLERK_WEBHOOK_SIGNING_SECRET="whsec_..."` to `.env` for local development, then restart the server. For a deployed Worker, run `pnpm exec wrangler secret put CLERK_WEBHOOK_SIGNING_SECRET` and enter the same secret.
-3. In the Clerk Dashboard, select **Send Example** for that endpoint. Clerk sends the request from its servers, so it cannot reach `localhost` directly. A valid delivery returns `200` and `{"received":"<event-type>"}`. An unsigned request returns `400`; check the server logs for the verification error.
+3. In the Clerk Dashboard, select **Send Example** for that endpoint. Clerk sends the request from its servers, so it can't reach `localhost` directly. A valid delivery returns `200` and `{"received":"<event-type>"}`. An unsigned request returns `400`; check the server logs for the verification error.
 
 ## How it works
 
