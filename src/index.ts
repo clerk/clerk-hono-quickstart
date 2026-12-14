@@ -1,6 +1,6 @@
+import { Hono } from 'hono'
 import { clerkMiddleware, getAuth } from '@clerk/hono'
 import { verifyWebhook } from '@clerk/hono/webhooks'
-import { Hono } from 'hono'
 
 type Bindings = {
   CLERK_PUBLISHABLE_KEY: string
