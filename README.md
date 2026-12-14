@@ -77,6 +77,8 @@ pnpm run build
 pnpm run start
 ```
 
+`start` loads `.env` when it exists. Without one, it reads the keys from the environment, as on a host that sets them for you.
+
 To test a signed-in request, get a fresh session token from a frontend signed in to the **same Clerk application**. Send it as a Bearer token to `/protected` and `/user`:
 
 ```sh
