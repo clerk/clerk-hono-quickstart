@@ -58,9 +58,9 @@ pnpm run typecheck
 pnpm run dev
 ```
 
-This starts the Node.js server. Open `http://localhost:3000/`, which returns `{"ok":true}`. Without a session token, `/protected` and `/user` return `401`.
+This starts the Node.js server in watch mode and logs `Server is running on http://localhost:3000`. Open that URL to see `{"ok":true}`. Without a session token, `/protected` and `/user` return `401`.
 
-To use another runtime, stop the server and run one of these commands. All three use the same `src/index.ts` app and local `.env` file.
+To use another runtime, stop the server and run one of these commands. All three use the same `src/app.ts` app and local `.env` file.
 
 | Runtime | Command | Local URL |
 | --- | --- | --- |
@@ -69,6 +69,15 @@ To use another runtime, stop the server and run one of these commands. All three
 | Bun | `pnpm run dev:bun` | `http://localhost:3000` |
 
 Wrangler reads `.env` when there's no `.dev.vars` file. Restart the server after changing `.env`.
+
+To run Node.js without watch mode, compile the app to `dist/` and start it:
+
+```sh
+pnpm run build
+pnpm run start
+```
+
+`start` loads `.env` when it exists. Without one, it reads the keys from the environment, as on a host that sets them for you.
 
 To test a signed-in request, get a fresh session token from a frontend signed in to the **same Clerk application**. Send it as a Bearer token to `/protected` and `/user`:
 
@@ -99,7 +108,7 @@ Wrangler prompts for each value and deploys the updated Worker version. After yo
 
 ## How it works
 
-[`src/index.ts`](./src/index.ts) defines the shared Hono app and installs `clerkMiddleware()` for all routes. `/protected` checks `getAuth(c).userId`; `/user` then uses the Clerk client on the Hono context. The optional webhook route verifies a signed Clerk event with `verifyWebhook()` from `@clerk/hono/webhooks`. [`src/node.ts`](./src/node.ts) runs the same app through Hono's Node.js server adapter.
+[`src/app.ts`](./src/app.ts) defines the shared Hono app and installs `clerkMiddleware()` for all routes. `/protected` checks `getAuth(c).userId`; `/user` then uses the Clerk client on the Hono context. The optional webhook route verifies a signed Clerk event with `verifyWebhook()` from `@clerk/hono/webhooks`. [`src/index.ts`](./src/index.ts) runs that app on Node.js with `@hono/node-server`, the same layout as the Node.js template from `create-hono`. Workers and Bun load `src/app.ts` directly.
 
 ## Learn more
 

@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm run dev:node",
-    "dev:node": "tsx watch --env-file=.env src/node.ts",
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "dev:node": "tsx watch --env-file=.env src/index.ts",
     "dev:workers": "wrangler dev",
-    "dev:bun": "bun --hot run src/index.ts",
+    "dev:bun": "bun --hot run src/app.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/index.js",
     "deploy": "wrangler deploy --minify",
     "typecheck": "tsc --noEmit",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
